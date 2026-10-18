@@ -19,7 +19,7 @@ The core architecture is implemented completely from scratch using highly optimi
 
 ### Phase 1: Base Pre-training Engine
 *   **Objective:** Develop core linguistic understanding and contextual understanding of the language.
-*   **Dataset:** Scaled streaming of 18B FineWeb-Edu tokens (`sample-10BT`) split into 100M token chunk shards (`uint16`).
+*   **Dataset:** Scaled streaming of 18B FineWeb-Edu tokens (`sample-100BT`) split into 100M token chunk shards (`uint16`).
 *   **Precision:** Distributed Data Parallel (DDP) utilizing BF16 mixed-precision, resulting in 50% memory footprint reduction.
 *   **Context Window:** 2048 sequence tokens using legacy GPT-2 tokenizer.
 
