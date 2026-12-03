@@ -1,0 +1,16 @@
+{
+  "ckpt": "/home/ivlabs/kailash /IvLLM/IvLLM-671M/checkpoints/ivllm_phase3_final_inference_clean.pt",
+  "num_fewshot": 0,
+  "limit": 200.0,
+  "results": {
+    "hellaswag": {
+      "name": "hellaswag",
+      "alias": "hellaswag",
+      "sample_len": 200,
+      "acc,none": 0.395,
+      "acc_stderr,none": 0.034653706828922715,
+      "acc_norm,none": 0.43,
+      "acc_norm_stderr,none": 0.035094989549183324
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "model": "gpt2-medium",
+  "limit": null,
+  "results": {
+    "hellaswag": {
+      "name": "hellaswag",
+      "alias": "hellaswag",
+      "sample_len": 10042,
+      "acc,none": 0.3331009759012149,
+      "acc_stderr,none": 0.004703590558552376,
+      "acc_norm,none": 0.3927504481179048,
+      "acc_norm_stderr,none": 0.004873640184773733
+    },
+    "arc_easy": {
+      "name": "arc_easy",
+      "alias": "arc_easy",
+      "sample_len": 2376,
+      "acc,none": 0.49158249158249157,
+      "acc_stderr,none": 0.01025832951522638,
+      "acc_norm,none": 0.4313973063973064,
+      "acc_norm_stderr,none": 0.010162752847747605
+    },
+    "arc_challenge": {
+      "name": "arc_challenge",
+      "alias": "arc_challenge",
+      "sample_len": 1172,
+      "acc,none": 0.2158703071672355,
+      "acc_stderr,none": 0.012022975360030762,
+      "acc_norm,none": 0.25341296928327645,
+      "acc_norm_stderr,none": 0.012710896778378677
+    },
+    "piqa": {
+      "name": "piqa",
+      "alias": "piqa",
+      "sample_len": 1838,
+      "acc,none": 0.6632208922742111,
+      "acc_stderr,none": 0.011026738925250986,
+      "acc_norm,none": 0.6637649619151251,
+      "acc_norm_stderr,none": 0.01102234670897027
+    },
+    "winogrande": {
+      "name": "winogrande",
+      "alias": "winogrande",
+      "sample_len": 1267,
+      "acc,none": 0.526440410418311,
+      "acc_stderr,none": 0.014032823874407293
+    },
+    "sciq": {
+      "name": "sciq",
+      "alias": "sciq",
+      "sample_len": 1000,
+      "acc,none": 0.745,
+      "acc_stderr,none": 0.013790038620872863,
+      "acc_norm,none": 0.671,
+      "acc_norm_stderr,none": 0.014865395385928355
+    },
+    "openbookqa": {
+      "name": "openbookqa",
+      "alias": "openbookqa",
+      "sample_len": 500,
+      "acc,none": 0.184,
+      "acc_stderr,none": 0.017346174781752842,
+      "acc_norm,none": 0.298,
+      "acc_norm_stderr,none": 0.020475118092988954
+    },
+    "lambada_openai": {
+      "name": "lambada_openai",
+      "alias": "lambada_openai",
+      "sample_len": 5153,
+      "perplexity,none": 17.789725856306138,
+      "perplexity_stderr,none": 0.5822015738564563,
+      "acc,none": 0.41470987774112167,
+      "acc_stderr,none": 0.006863882810553228
+    }
+  }
+}
