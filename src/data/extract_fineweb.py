@@ -10,7 +10,7 @@ from tqdm import tqdm
 # 1. STREAMING CONFIGURATION
 # =============================================================================
 TARGET_TOKENS = 1_000_000_000  # 1 Billion tokens per extraction run
-SHARD_SIZE = 100_000_000       # 100M tokens per file
+SHARD_SIZE = 100_000_000       # 100M tokens per file(total=10 shards)
 DATA_DIR = "data"              # Must match train.py exactly
 STATE_FILE = "fineweb_state.json"
 REMOTE_NAME = "sample-100BT"   
@@ -67,7 +67,7 @@ def main():
         print(f"Fast-forwarding past {skip_docs:,} previously trained documents...")
 
     # STREAMING=TRUE prevents local disk caching of the massive dataset
-    fw = load_dataset("HuggingFaceFW/fineweb", name=REMOTE_NAME, split="train", streaming=True)
+    fw = load_dataset("HuggingFaceFW/fineweb-edu", name=REMOTE_NAME, split="train", streaming=True)
     fw = fw.skip(skip_docs)
 
     nprocs = max(1, os.cpu_count() - 2)

@@ -323,7 +323,8 @@ def main():
     latest_ckpt = os.path.join(CHECKPOINT_DIR, "ivllm_latest.pt")
     
     if os.path.exists(latest_ckpt):
-        checkpoint = torch.load(latest_ckpt, map_location=device, weights_only=True)        raw_model.load_state_dict(checkpoint['model_state_dict'])
+        checkpoint = torch.load(latest_ckpt, map_location=device, weights_only=True)      
+        raw_model.load_state_dict(checkpoint['model_state_dict'])  
         optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
         global_step = checkpoint['global_step']
         

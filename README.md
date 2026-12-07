@@ -19,7 +19,7 @@ The core architecture is implemented completely from scratch using highly optimi
 
 ### Phase 1: Base Pre-training Engine
 *   **Objective:** Develop core linguistic understanding and contextual understanding of the language.
-*   **Dataset:** Scaled streaming of 18B FineWeb-Edu tokens (`sample-100BT`) split into 100M token chunk shards (`uint16`).
+*   **Dataset:** Scaled streaming of 18B FineWeb-Edu tokens ([`HuggingFaceFW/fineweb-edu`](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu), `sample-100BT`) split into 100M token chunk shards (`uint16`).
 *   **Precision:** Distributed Data Parallel (DDP) utilizing BF16 mixed-precision, resulting in 50% memory footprint reduction.
 *   **Context Window:** 2048 sequence tokens using legacy GPT-2 tokenizer.
 
@@ -139,7 +139,7 @@ IvLLM/
 ├── requirements.txt
 └── src/
     ├── data/
-    │   ├── extract_fineweb.py       # Phase 1 FineWeb token extraction engine
+    │   ├── extract_fineweb.py       # Phase 1 FineWeb-Edu token extraction engine
     │   ├── preprocess_math.py       # Phase 2 Mathematical data sharding script
     │   └── preprocess_phase3.py     # Phase 3 Advanced data mix streaming script
     ├── model/
