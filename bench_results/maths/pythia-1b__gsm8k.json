@@ -1,0 +1,17 @@
+{
+  "model": "pythia-1b",
+  "suite": "gsm8k",
+  "num_fewshot": 5,
+  "limit": null,
+  "results": {
+    "gsm8k": {
+      "name": "gsm8k",
+      "alias": "gsm8k",
+      "sample_len": 1319,
+      "exact_match,strict-match": 0.014404852160727824,
+      "exact_match_stderr,strict-match": 0.0032820559171369192,
+      "exact_match,flexible-extract": 0.02122820318423048,
+      "exact_match_stderr,flexible-extract": 0.003970449129848635
+    }
+  }
+}

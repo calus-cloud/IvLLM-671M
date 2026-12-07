@@ -53,6 +53,48 @@ The model was trained on a distributed compute cluster utilizing **3x NVIDIA RTX
 *   **Final Evaluation Loss:** 1.82
 *   **Gradient Norm Stabilization:** Maintained at ~0.38
 
+## Benchmark Results
+
+All results use [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) on the full test sets, in bf16, with the same settings for every model. IvLLM is compared against open base models of similar size.
+
+### General benchmarks (0-shot)
+
+| Model | Params | HellaSwag | ARC-e | ARC-c | PIQA | WinoGrande | SciQ | OBQA | LAMBADA | Avg |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **IvLLM Phase 3** | 672M | 36.4 | 44.8 | 24.1 | 64.5 | 49.9 | 63.3 | 31.2 | 33.1 | 43.4 |
+| GPT-2 medium | 355M | 39.3 | 43.1 | 25.3 | 66.4 | 52.6 | 67.1 | 29.8 | 41.5 | 45.6 |
+| Pythia-410M | 410M | 40.1 | 45.7 | 23.5 | 66.9 | 52.6 | 71.4 | 28.4 | 47.3 | 47.0 |
+| GPT-2 large | 774M | 45.4 | 46.6 | 25.4 | 69.4 | 54.9 | 69.6 | 31.0 | 47.2 | 48.7 |
+| Pythia-1B | 1.0B | 47.2 | 49.2 | 26.9 | 69.7 | 52.7 | 75.8 | 31.4 | 55.8 | 51.1 |
+
+acc_norm for all tasks except WinoGrande and LAMBADA (acc). Details: [`bench_results/comparison.md`](bench_results/comparison.md).
+
+### Maths benchmarks
+
+| Model | Params | GSM8K (5-shot) | MathQA (0-shot) | MMLU HS maths (5-shot) | MMLU maths avg (5-shot) |
+|---|---|---|---|---|---|
+| **IvLLM Phase 3** | 672M | 2.0 | 23.4 | **34.1** | **28.0** |
+| IvLLM Phase 2 | 672M | 1.6 | 23.5 | 33.0 | 26.7 |
+| GPT-2 medium | 355M | 1.7 | 22.4 | 23.3 | 26.1 |
+| Pythia-410M | 410M | 1.7 | 23.6 | 25.9 | 26.7 |
+| GPT-2 large | 774M | 1.6 | 22.4 | 27.0 | 25.5 |
+| Pythia-1B | 1.0B | 2.1 | **25.0** | 28.5 | 25.6 |
+
+GSM8K: flexible-extract exact match, greedy decoding. MMLU maths avg = elementary, high-school and college mathematics plus abstract algebra. Random chance: MMLU 25, MathQA 20. Full table, including ASDiv and arithmetic: [`bench_results/maths_comparison.md`](bench_results/maths_comparison.md).
+
+**Takeaways:**
+*   The maths-focused training trades some general ability (lowest general average) for a lead on **MMLU high-school mathematics**, where both IvLLM checkpoints score 33–34% against 23–28.5% for every baseline, including the larger Pythia-1B.
+*   On GSM8K, ASDiv and arithmetic, every model of this size is at the floor (GSM8K ≈ 1–2%), so these benchmarks do not separate them. Generative maths should improve with instruction tuning (planned Phase 4).
+*   Caveats: GPT-2 has a 1,024-token context, so its 5-shot GSM8K prompts are left-truncated; Pythia uses a different tokenizer from GPT-2/IvLLM.
+
+**Reproduce:**
+```bash
+pip install lm-eval tiktoken
+python run_benchmarks.py         # general benchmarks -> bench_results/comparison.md
+python run_math_benchmarks.py    # maths benchmarks   -> bench_results/maths_comparison.md
+python eval_ivllm.py --tasks gsm8k --num_fewshot 5   # any lm-eval task on IvLLM alone
+```
+
 ---
 
 ## Tracking & Visualization
@@ -137,6 +179,12 @@ Refer to the codebase directory configuration below to navigate the implementati
 IvLLM/
 ├── README.md
 ├── requirements.txt
+├── inference.py                 # Load Phase 3 weights and generate text
+├── eval_ivllm.py                # lm-evaluation-harness wrapper for IvLLM
+├── run_benchmarks.py            # General benchmarks vs GPT-2 / Pythia baselines
+├── run_math_benchmarks.py       # Maths benchmarks vs GPT-2 / Pythia baselines
+├── bench_results/               # Benchmark result files and comparison tables
+├── eval_results/                # Single-model IvLLM evaluation results
 └── src/
     ├── data/
     │   ├── extract_fineweb.py       # Phase 1 FineWeb-Edu token extraction engine

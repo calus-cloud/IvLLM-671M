@@ -1,0 +1,35 @@
+{
+  "ckpt": "/home/ivlabs/kailash /IvLLM/IvLLM-671M/checkpoints/ivllm_phase3_final_inference_clean.pt",
+  "num_fewshot": 5,
+  "limit": null,
+  "results": {
+    "mmlu_elementary_mathematics": {
+      "name": "mmlu_elementary_mathematics",
+      "alias": "elementary_mathematics",
+      "sample_len": 378,
+      "acc,none": 0.25925925925925924,
+      "acc_stderr,none": 0.022569897074918445
+    },
+    "mmlu_high_school_mathematics": {
+      "name": "mmlu_high_school_mathematics",
+      "alias": "high_school_mathematics",
+      "sample_len": 270,
+      "acc,none": 0.34074074074074073,
+      "acc_stderr,none": 0.028897748741131143
+    },
+    "mmlu_college_mathematics": {
+      "name": "mmlu_college_mathematics",
+      "alias": "college_mathematics",
+      "sample_len": 100,
+      "acc,none": 0.24,
+      "acc_stderr,none": 0.04292346959909278
+    },
+    "mmlu_abstract_algebra": {
+      "name": "mmlu_abstract_algebra",
+      "alias": "abstract_algebra",
+      "sample_len": 100,
+      "acc,none": 0.28,
+      "acc_stderr,none": 0.045126085985421296
+    }
+  }
+}

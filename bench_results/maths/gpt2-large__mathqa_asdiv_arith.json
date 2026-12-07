@@ -1,0 +1,94 @@
+{
+  "model": "gpt2-large",
+  "suite": "mathqa_asdiv_arith",
+  "num_fewshot": 0,
+  "limit": null,
+  "results": {
+    "mathqa": {
+      "name": "mathqa",
+      "alias": "mathqa",
+      "sample_len": 2985,
+      "acc,none": 0.22445561139028475,
+      "acc_stderr,none": 0.007637815339398175,
+      "acc_norm,none": 0.22311557788944725,
+      "acc_norm_stderr,none": 0.007621557738201402
+    },
+    "asdiv": {
+      "name": "asdiv",
+      "alias": "asdiv",
+      "sample_len": 2305,
+      "acc,none": 0.0021691973969631237,
+      "acc_stderr,none": 0.0009692521054558577
+    },
+    "arithmetic_1dc": {
+      "name": "arithmetic_1dc",
+      "alias": "arithmetic_1dc",
+      "sample_len": 2000,
+      "acc,none": 0.006,
+      "acc_stderr,none": 0.0017272787111155328
+    },
+    "arithmetic_2da": {
+      "name": "arithmetic_2da",
+      "alias": "arithmetic_2da",
+      "sample_len": 2000,
+      "acc,none": 0.0055,
+      "acc_stderr,none": 0.0016541593398342195
+    },
+    "arithmetic_2dm": {
+      "name": "arithmetic_2dm",
+      "alias": "arithmetic_2dm",
+      "sample_len": 2000,
+      "acc,none": 0.021,
+      "acc_stderr,none": 0.0032069677767574438
+    },
+    "arithmetic_2ds": {
+      "name": "arithmetic_2ds",
+      "alias": "arithmetic_2ds",
+      "sample_len": 2000,
+      "acc,none": 0.0125,
+      "acc_stderr,none": 0.0024849471787626834
+    },
+    "arithmetic_3da": {
+      "name": "arithmetic_3da",
+      "alias": "arithmetic_3da",
+      "sample_len": 2000,
+      "acc,none": 0.001,
+      "acc_stderr,none": 0.000706929893933952
+    },
+    "arithmetic_3ds": {
+      "name": "arithmetic_3ds",
+      "alias": "arithmetic_3ds",
+      "sample_len": 2000,
+      "acc,none": 0.0015,
+      "acc_stderr,none": 0.0008655920660521364
+    },
+    "arithmetic_4da": {
+      "name": "arithmetic_4da",
+      "alias": "arithmetic_4da",
+      "sample_len": 2000,
+      "acc,none": 0.0005,
+      "acc_stderr,none": 0.0005
+    },
+    "arithmetic_4ds": {
+      "name": "arithmetic_4ds",
+      "alias": "arithmetic_4ds",
+      "sample_len": 2000,
+      "acc,none": 0.0,
+      "acc_stderr,none": 0.0
+    },
+    "arithmetic_5da": {
+      "name": "arithmetic_5da",
+      "alias": "arithmetic_5da",
+      "sample_len": 2000,
+      "acc,none": 0.0,
+      "acc_stderr,none": 0.0
+    },
+    "arithmetic_5ds": {
+      "name": "arithmetic_5ds",
+      "alias": "arithmetic_5ds",
+      "sample_len": 2000,
+      "acc,none": 0.0,
+      "acc_stderr,none": 0.0
+    }
+  }
+}

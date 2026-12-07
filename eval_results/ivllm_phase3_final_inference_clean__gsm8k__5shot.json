@@ -1,0 +1,16 @@
+{
+  "ckpt": "/home/ivlabs/kailash /IvLLM/IvLLM-671M/checkpoints/ivllm_phase3_final_inference_clean.pt",
+  "num_fewshot": 5,
+  "limit": null,
+  "results": {
+    "gsm8k": {
+      "name": "gsm8k",
+      "alias": "gsm8k",
+      "sample_len": 1319,
+      "exact_match,strict-match": 0.009097801364670205,
+      "exact_match_stderr,strict-match": 0.0026153265107756725,
+      "exact_match,flexible-extract": 0.02047005307050796,
+      "exact_match_stderr,flexible-extract": 0.003900413385915716
+    }
+  }
+}

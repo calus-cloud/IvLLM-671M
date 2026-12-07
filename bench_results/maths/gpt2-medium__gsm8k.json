@@ -1,0 +1,17 @@
+{
+  "model": "gpt2-medium",
+  "suite": "gsm8k",
+  "num_fewshot": 5,
+  "limit": null,
+  "results": {
+    "gsm8k": {
+      "name": "gsm8k",
+      "alias": "gsm8k",
+      "sample_len": 1319,
+      "exact_match,strict-match": 0.009097801364670205,
+      "exact_match_stderr,strict-match": 0.002615326510775673,
+      "exact_match,flexible-extract": 0.017437452615617893,
+      "exact_match_stderr,flexible-extract": 0.003605486867998241
+    }
+  }
+}
