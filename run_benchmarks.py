@@ -20,7 +20,7 @@ from lm_eval import simple_evaluate
 
 from eval_ivllm import IvLLMEval, DEFAULT_CKPT, REPO_ROOT
 
-# task -> metric to report (the standard choice for each benchmark)
+# yea this is the srcipt for running evaluation
 TASKS = {
     "hellaswag":      "acc_norm",
     "arc_easy":       "acc_norm",
